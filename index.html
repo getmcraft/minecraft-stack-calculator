@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft Stack Calculator</title>
+<meta name="description" content="Turn a number of Minecraft items into stacks, chests and shulker boxes, or work out how many items you have.">
+<link rel="canonical" href="https://getmcraft.github.io/minecraft-stack-calculator/">
+<style>
+body{font:18px/1.6 system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:1.5rem 1rem 3rem;color:#2c1f14;background:#fff8ef}h1{line-height:1.15}label{display:block;margin:.8rem 0;font-weight:600}input,select{font:inherit;width:100%;box-sizing:border-box;padding:.5rem;border:1px solid #a5540f;border-radius:6px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.5rem;border-bottom:1px solid #a5540f}a{color:#a5540f}output{display:block;margin:1.2rem 0;padding:1rem;background:#a5540f;color:#fff8ef;font-weight:700;border-radius:6px}.w{overflow-x:auto}footer{margin-top:2.5rem;font-size:15px}
+</style>
+</head>
+<body>
+<h1>Minecraft Stack Calculator</h1>
+<p>You need 5,000 blocks for a wall. How many stacks is that, and how many shulker boxes must you carry? Type the number here.</p>
+<label>Number of items <input id="n" type="number" min="0" value="5000"></label>
+<label>Stack size <select id="s"><option>64</option><option>16</option><option>1</option></select></label>
+<output id="out"></output>
+<div class="w"><table>
+<tr><th>Container</th><th>Slots</th><th>Items at 64 per slot</th></tr>
+<tr><td>Chest, barrel or shulker box</td><td>27</td><td>1,728</td></tr>
+<tr><td>Double chest</td><td>54</td><td>3,456</td></tr>
+<tr><td>Player inventory with hotbar</td><td>36</td><td>2,304</td></tr>
+<tr><td>Double chest full of full shulker boxes</td><td>54 x 27</td><td>93,312</td></tr>
+</table></div>
+<h2>Which items stack to 16?</h2>
+<p>Ender pearls, snowballs, eggs, signs, banners and empty buckets stack to 16. Tools, weapons, armour, potions and beds do not stack at all. Most blocks stack to 64.</p>
+<h2>Tips for large builds</h2>
+<ul>
+<li>Add about ten percent to your count. You will misplace blocks.</li>
+<li>Carry one kind of block per shulker box and give the box a matching colour.</li>
+<li>An ender chest with 27 shulker boxes holds 46,656 blocks.</li>
+</ul>
+<p>More help for survival worlds: <a href="https://getmcraft.com/guides/">practical Minecraft guides written by GetMCraft</a>.</p>
+<footer>Open source under the MIT license. Fan project, not affiliated with Mojang or Microsoft.</footer>
+<script>
+const $ = id => document.getElementById(id);
+function show() {
+  const n = Math.max(0, Math.floor(+$("n").value) || 0), s = +$("s").value;
+  const full = Math.floor(n / s), rest = n % s, slots = Math.ceil(n / s);
+  $("out").textContent = `${full} full stacks and ${rest} items. ${slots} slots, ${Math.ceil(slots / 27)} shulker boxes or ${Math.ceil(slots / 54)} double chests.`;
+}
+["n", "s"].forEach(id => $(id).addEventListener("input", show));
+show();
+</script>
+</body>
+</html>
